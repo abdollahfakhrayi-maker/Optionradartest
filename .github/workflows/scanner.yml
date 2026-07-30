@@ -1,0 +1,22 @@
+name: TSETMC Scanner
+
+on:
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Run scanner
+      run: |
+        python fetch_tsetmc.py
+
+    - name: Save result
+      uses: actions/upload-artifact@v4
+      with:
+        name: options-data
+        path: options.json
